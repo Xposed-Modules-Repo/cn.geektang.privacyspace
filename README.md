@@ -5,55 +5,62 @@
 [![Download](https://img.shields.io/github/downloads/Xposed-Modules-Repo/cn.geektang.privacyspace/total)](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/releases/latest)
 [![Channel](https://img.shields.io/badge/Follow-Telegram-blue.svg?logo=telegram)](https://t.me/PrivacySpaceAlpha)
 [![GitHub license](https://img.shields.io/github/license/Xposed-Modules-Repo/cn.geektang.privacyspace)](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/LICENSE)
- 
-[Source code](https://github.com/GeekTR/PrivacySpace)  [中文文档](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/README_CN.md)
 
-This is an **Xposed** module. The function of this module is to "hide" the apps, which can achieve the "Second space" function of MIUI.
+[Source code](https://github.com/GeekTR/PrivacySpace) | [中文文档](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/README_CN.md)
+
+An **Xposed / LSPosed** module that hides apps globally and disguises app names & icons—delivering an experience similar to MIUI's "Second Space" on Android 8.0–16 (including Samsung Android 15+ One UI and MIUI/HyperOS).
 
 ## What cool things can it do?
 
-1. In addition to detecting Root, some banking apps will also detect Xposed modules. This module can hide our Xposed modules and pass the detection of banking apps;
+1. **Hide Xposed / Root modules**: Some banking or game apps detect Xposed modules in addition to Root. Hide them globally while keeping module-host communication working.
+2. **Prevent unwanted store updates**: Keep a favorite version of an app without app stores detecting or auto-updating it.
+3. **Block cross-app ad redirects & app-list scanning**: Prevent aggressive apps from reading your installed app list or automatically launching other apps from ads.
+4. **Camouflage sensitive apps**: Keep apps accessible on your home screen while disguising their name and icon as a calculator, notes app, or any custom icon.
+5. **Protect your privacy**: Keep private apps out of sight—both from other software vendors and from anyone glancing at your phone.
 
-2. A certain version of an app is particularly useful, and we don't want it to be automatically updated by the app store;
+## Core Features
 
-3. When we are watching an advertisement, some apps detect the existence of another app and will open it directly, but we do not want to open that app;
+### Privacy Rules at a Glance
 
-4. Why should we tell software vendors something as personal as which apps are installed?
+| Feature | Effect | Typical Use Case |
+| :--- | :--- | :--- |
+| **Hide Apps** | Others can't see it | Hide private apps or Xposed modules from detection and store updates |
+| **Blind Apps** | It can't see others | Stop apps from scanning installed apps or triggering ad redirects |
+| **Linked Apps** | Mutually visible | Allow specific app pairs for login, payments, sharing, or module hosts |
+| **Disguise** | Custom name & icon | Camouflage an app on the launcher and system without hiding it |
+| **Whitelist** | Can see all hidden apps | Allow trusted tools (such as randomized Magisk) to see hidden apps |
 
-5. More cool things are waiting for you to discover...
+### Highlights
 
-## Notice
-
-1. If random package names are enabled in your Magisk app, whitelist it. Otherwise, the apps moved to the "Privacy Space" cannot obtain the Root permission correctly. 
-
-2. Apps that move to the "Privacy Space" can be launched by clicking the APP icon on the "Privacy Space" home page. 
-
-3. If you don't want to hide an app (such as the desktop app), you can add it to the whitelist.
-
-4. If you use this module to hide some system apps, the system may fail to boot after the restart. Therefore, exercise caution when hiding system apps. 
-
-5. If this module causes your system to fail to boot, you can restart the system again after connecting to the computer and executing "adb uninstall cn.geektang.privacyspace" on the system load page (with USB debugging enabled).
-
-## Todo
-
-They will coming soon in future.
-
-- [x] Add the search function on the app list page. 
-
-- [x] Adapt to Android version 8-10. 
-
-- [x] Fixed the bug that some mobile phones crashed directly without root permission. 
-
-- [x] Remove the dependency on root permissions. 
-
-- [ ] Configuration backup and restore
-
-- [ ] Install Xposed module to automatically hide (user optional). 
-
-- [ ] When the Xposed module is hidden, the user can choose whether to add its recommended app as its "Connected App".
+- **Hide Apps & Smart Xposed Module Support**: Globally hide selected apps from other apps and the launcher; supports both legacy and Modern Xposed module detection and automatically links recommended scope apps.
+- **App Disguise**: Customize any app's display name and icon across the launcher and system using preset icons, copying another installed app's icon, or picking from your gallery with adjustable corner radius (name disguise works without Root; global icon disguise requires Root).
+- **Multi-Page Free Grid Launcher**: Launch hidden apps from PrivacySpace's home screen with configurable icons per row, drag-to-reorder, and cross-page dragging.
+- **Random Package Name (Hide This App)**: Repackage PrivacySpace itself with a randomized package name, custom app label, and preset disguise icon (requires Root), featuring automatic LSPosed module & scope migration, seamless hot handoff, persisted signing keys for in-place upgrades, and one-tap restore to the official package.
+- **Encrypted Backup & Restore (`.dat`)**: Export and import all rules, disguise icons, layout settings, and random-package signing data with optional **AES-256-GCM** password encryption. Supports **Replace** and **Merge** modes, plus keeping or cleaning up pending rules for uninstalled apps when switching devices or flashing ROMs.
+- **In-App Updates**: Check GitHub Releases directly inside the app with resume support and official certificate verification; randomized builds automatically repack and upgrade in place using saved signing data.
+- **Built-in Usage Guide & Diagnostics**: Interactive in-app Usage Guide with contextual tips, quick launch via hardware key combo (`Vol+` → `Vol-` → `Power`, experimental), one-tap system data reset, and local crash log capture with optional ZIP email feedback.
+- **Multi-Language Support**: Simplified Chinese, Traditional Chinese, and English.
 
 ## Scope
 
-1. System Framework (**required**)
+1. **System Framework** (`android`) — **Required**
+2. **Targeted Apps** — Optional (only needed when System Framework alone does not take effect on a specific app, e.g., MIUI/HyperOS Security app for sidebar/battery stats)
 
-2. Targeted hooks can be made when the non-Android system scope is checked (used when the hidden function cannot take effect after System Framework is checked)
+## Notice
+
+1. **Magisk Random Package Name**: If random package name is enabled in Magisk, add it to the **Whitelist**; otherwise apps hidden in PrivacySpace cannot obtain Root permission properly.
+2. **Reboot After Upgrading**: Always reboot your device after updating PrivacySpace so updated system-framework hooks take full effect.
+3. **Refresh Launcher Cache**: Hidden apps can be launched directly from the PrivacySpace home screen. If launcher icons or disguised names/icons do not refresh immediately, use **Restart Launcher** (or **Restart "Security" App** on MIUI/HyperOS) from the home menu.
+4. **Root Permissions**: Core hiding, blind, whitelist, linked apps, and name disguise work **without Root**. Root is only required for advanced features such as global disguise icons, Random Package Name, silent updates, and reading LSPosed logs for feedback.
+5. **System Apps Caution**: Avoid hiding core system apps, as doing so may cause system instability or prevent the device from booting.
+6. **Bootloop Recovery**: If hiding a system app prevents your device from booting, connect to a computer (with USB debugging enabled) during boot and run `adb uninstall cn.geektang.privacyspace` (or your randomized package name), then reboot.
+
+## Todo
+
+- [x] Add the search function on the app list page.
+- [x] Adapt to Android version 8–10 (now supports Android 8.0–16).
+- [x] Fix the bug where some phones crashed without Root permission.
+- [x] Remove the dependency on Root permissions for core features.
+- [x] Configuration backup and restore (with optional encryption & disguise icons).
+- [ ] Automatically hide newly installed Xposed modules (optional).
+- [ ] Let users choose whether to add recommended scope apps as Linked Apps when hiding an Xposed module.
