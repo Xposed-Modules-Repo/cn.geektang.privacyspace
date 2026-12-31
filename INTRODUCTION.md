@@ -1,90 +1,90 @@
-## 介绍
+## Introduction
 
-隐秘空间（PrivacySpace）是一个**全局隐藏与伪装 App** 的 Xposed / LSPosed 模块，支持 Android 8.0–16（含三星 Android 15+ One UI 与 MIUI/澎湃 OS 适配），可实现类似「手机分身」的独立空间体验。
+PrivacySpace is an **Xposed / LSPosed** module that **globally hides and disguises apps**. It supports Android 8.0-17 (including Samsung Android 15+ One UI and MIUI/HyperOS) and delivers an isolated-space experience similar to MIUI's "Second Space".
 
-## 主要功能介绍
+## Core Features
 
-### 1、隐藏 App
+### 1. Hide Apps
 
-从本模块主页面右上角 `+` 号或菜单进入「隐藏 App」，勾选想要隐藏的应用即可**立即生效**；再次取消勾选或在首页长按图标即可取消隐藏。
+Tap the `+` button or open the top-right menu on the Home screen and go to **Hide Apps**. Check the apps you want to hide and the rule takes effect **immediately**; uncheck an app or long-press its icon on Home to unhide it.
 
-- **全局隐藏**：隐藏后，其他 App（不含部分必要系统组件）和系统桌面默认都无法检测到该应用已安装，因此桌面图标消失是正常现象。
-- **首页自由网格**：返回隐秘空间主页面即可看到并启动所有隐藏的 App；首页支持多页自由网格布局，可调整每行图标数量、按住拖动排序与跨页拖拽。
-- **Xposed 模块智能关联**：支持识别传统及 Modern Xposed 模块，隐藏模块时会自动将其推荐作用域应用加入「关联应用」。
+- **Global Hiding**: Once hidden, other apps (excluding certain essential system components) and the system launcher can no longer detect that the app is installed, so its home screen icon disappearing is expected.
+- **Multi-Page Free Grid Home**: Return to PrivacySpace's Home screen to view and launch all hidden apps. Home supports a multi-page free grid layout with configurable icons per row, drag-to-reorder, and cross-page dragging.
+- **Smart Xposed Module Linking**: Recognizes both legacy and Modern Xposed modules, and automatically adds a module's recommended scope apps to **Linked Apps** when you hide it.
 
-### 2、致盲（Blind Apps）
+### 2. Blind Apps
 
-从主页面右上角菜单进入「致盲」。与「隐藏」方向相反，致盲用于限制某个“不安分”的 App，使其默认无法读取手机上的其他非系统应用列表，防止扫描已安装软件或看广告时跨应用拉起其他 App。
+Open **Blind Apps** from the top-right menu on Home. Working in the opposite direction of **Hide Apps**, blinding restricts an intrusive app so it cannot read the list of other non-system apps on your device—preventing installed-app scanning and cross-app ad redirects.
 
-举个例子：把某款应用致盲后，它就无法知道你手机上装了哪些第三方 App。
+For example, once an app is blinded, it can no longer tell which third-party apps are installed on your phone.
 
-### 3、关联应用（Linked Apps）
+### 3. Linked Apps
 
-「关联」是对「隐藏」和「致盲」的精准补充，意思是让**两个 App 互相可见**。入口有两个：
-1. 在首页长按隐藏应用的图标，选择「设置关联应用」（或在「隐藏 App」页勾选后直接点击下方「设置关联应用」）；
-2. 在「致盲」页勾选应用后，点击其下方「设置关联应用」。
+**Linked Apps** is a fine-grained complement to **Hide Apps** and **Blind Apps** that makes **two specific apps mutually visible**. There are two ways to configure it:
+1. Long-press a hidden app's icon on Home and select **Manage Linked Apps** (or tap **Link Apps** directly below a checked app on the **Hide Apps** page);
+2. On the **Blind Apps** page, check an app and tap **Link Apps** below it.
 
-举个例子：隐藏微信后其他 App 无法调用微信登录/分享，或者致盲某应用后无法调用支付，只要把它们设为关联应用即可单独放行。若想让某个隐藏应用继续显示在系统桌面，也可以在首页长按图标选择「与桌面关联」。
+For example, if hiding a social or utility app prevents other apps from sharing or opening content with it, or if blinding an app stops it from launching an external browser, file manager, or other helper app, simply link them to allow that pair selectively. If you want a specific hidden app to remain visible on the system launcher, long-press its icon on Home and select **Link with Launcher**.
 
-### 4、白名单（Whitelist）
+### 4. Whitelist
 
-从主页面右上角菜单进入「设置白名单」。白名单中的应用不受「隐藏」规则限制，**所有隐藏的 App 对它都可见**。
+Open **Whitelist** from the top-right menu on Home. Whitelisted apps bypass all **Hide Apps** rules—**every hidden app remains visible to them**.
 
-最常见用途是放行开启了随机包名的 Magisk，否则隐藏后的应用可能无法正常获取 Root 权限。（注意：白名单与致盲互斥。）
+The most common use case is allowing Magisk when random package name is enabled, so hidden apps can request and obtain Root permission properly. (Note: **Whitelist** and **Blind Apps** are mutually exclusive.)
 
-### 5、易容（Disguise）
+### 5. Disguise
 
-从主页面右上角菜单进入「易容」，可为任意应用自定义在桌面与系统中的**显示名称和图标**，适合既想把应用留在桌面方便打开、又不想被旁人一眼认出的场景。
+Open **Disguise** from the top-right menu on Home to customize any app's **display name and icon** across the launcher and system—ideal when you want quick access on your home screen without anyone recognizing the app at a glance.
 
-- **图标来源**：支持预设图标、克隆已安装应用图标、从相册选图，并可调节直角 / 轻圆角 / 标准 / 圆形圆角弧度；
-- **权限说明**：名称伪装**无需 Root** 即可生效；全局图标伪装需要授予 Root 权限以发布图标资源包；
-- 保存后点击右上角菜单「重启桌面」即可立即刷新桌面缓存，列表中也可通过开关随时停用或恢复。
+- **Icon Sources**: Choose from preset icons, copy an installed app's icon, or pick an image from your gallery, with adjustable corner radius (**Square / Subtle / Standard / Circle**);
+- **Permissions**: Name disguise works **without Root**; global icon disguise requires Root permission to publish the icon resource pack;
+- After saving, tap **Restart Launcher** in the top-right menu to refresh the launcher cache immediately. You can also toggle each rule on or off anytime using the switch in the list.
 
-### 6、随机包名（隐藏本应用）
+### 6. Random Package Name (Hide This App)
 
-在「其他设置 → 随机包名（隐藏本应用）」中（需 Root），可以使用随机包名、自定义应用名称与预设伪装图标（计算器、便签、日历、时钟、工具箱等）重打包隐秘空间自身。
+In **Other Settings → Random Package Name (Hide This App)** (requires Root), you can repackage PrivacySpace itself with a randomized package name, custom app label, and preset disguise icon (Calculator, Notes, Calendar, Clock, Tools, etc.).
 
-- 重打包后自动持久化保存随机签名与伪装配置，支持自动在 LSPosed 中启用新模块与迁移作用域，并支持无缝热切换；
-- 后续可通过应用内更新**同签名原地覆盖升级**，也随时支持一键下载官方原版「恢复原包名」。
+- Automatically persists the random signing key and disguise configuration after repacking, supports automatic module enabling and scope migration in LSPosed, and provides seamless hot handoff;
+- Future in-app updates support **same-signature in-place upgrades**, and you can restore the official package anytime with one tap via **Restore Original Package Name**.
 
-### 7、备份与恢复（`.dat`）
+### 7. Backup & Restore
 
-在「备份与恢复」中可将隐藏、白名单、致盲、关联、易容规则（含易容图标）、桌面布局及随机包名签名数据完整导出为 `.dat` 备份文件。
+In **Backup & Restore**, you can export all Hide Apps, Whitelist, Blind Apps, Linked Apps, and Disguise rules (including disguise icons), home layout settings, and random-package signing data into a backup file.
 
-- 支持可选 **AES-256-GCM 密码加密**（推荐在勾选签名数据或上传网盘时设置密码）；
-- 恢复时支持**覆盖**与**合并**两种模式，并可保留换机/刷机后本机尚未安装应用的待生效规则（后续安装即生效，也可随时清理残留规则）。
+- Supports optional **AES-256-GCM password encryption** (strongly recommended when including signing data or storing backups in cloud storage);
+- Supports both **Replace** and **Merge** restore modes, and can retain pending rules for apps not yet installed after switching phones or flashing a ROM (rules activate immediately once those apps are installed, and leftover rules can be cleaned up anytime).
 
-### 8、应用内更新、使用指南与反馈
+### 8. In-App Updates, Usage Guide & Feedback
 
-- **应用内更新**：支持检查 GitHub Releases 新版本、断点续传与官方签名证书校验，随机包名版本会自动复用已保存签名重打包升级；
-- **使用指南**：菜单内自带「使用指南」，提供核心规则对比表与图文步骤；
-- **邮件反馈**：遇到问题可在「关于 / 邮件反馈问题」中按需勾选设备信息、本地崩溃日志及 LSPosed 日志打包为 ZIP 发送反馈。
+- **In-App Updates**: Check GitHub Releases directly inside the app with resumable downloads and official certificate verification; randomized builds automatically repack and upgrade using saved signing data;
+- **Usage Guide**: Built-in **Usage Guide** in the menu with a quick comparison table and step-by-step instructions;
+- **Email Feedback**: Go to **About → Send Feedback via Email** to optionally bundle device info, local crash logs, and the latest LSPosed log into a ZIP attachment when reporting an issue.
 
-## 常见问题
+## FAQ
 
-### 1、我隐藏 App 后桌面图标没有了咋办？
-隐藏默认对桌面生效，因此桌面图标消失是正常的，你可以直接在隐秘空间首页点击启动。如果确实希望桌面依然显示图标：
-- 仅对单个应用放行：在首页长按该图标选择「与桌面关联」；
-- 对所有隐藏应用放行：将系统桌面加入「白名单」，然后重启桌面或重启手机。
+### 1. My app's home screen icon disappeared after hiding it. What should I do?
+Hiding applies to the system launcher by default, so the icon disappearing is expected—you can launch hidden apps directly from PrivacySpace's Home screen. If you still want icons shown on the launcher:
+- For a single app: long-press its icon on Home and choose **Link with Launcher**;
+- For all hidden apps: add your system launcher to the **Whitelist**, then restart the launcher or reboot your phone.
 
-### 2、隐藏或易容 App 后，桌面图标或名称没有立即变化咋办？
-从主页面右上角菜单点击「重启桌面」即可刷新桌面缓存。
+### 2. Why didn't the launcher icon or name update immediately after hiding or disguising an app?
+Tap **Restart Launcher** from the top-right menu on Home to refresh the launcher cache.
 
-### 3、MIUI / 澎湃侧边栏还是能看到隐藏的 App 咋办？
-从主页面右上角菜单点击「重启手机管家」。若重启后仍可见，请检查「手机管家」是否在白名单中，或按需在 LSPosed 中为其勾选作用域。
+### 3. Why do hidden apps still appear in the MIUI / HyperOS sidebar?
+Tap **Restart "Security" App** from the top-right menu on Home. If they still appear after restarting, check whether the "Security" app is in your **Whitelist**, or enable it in PrivacySpace's LSPosed scope as needed.
 
-### 4、我把隐秘空间隐藏了，现在该怎么打开？
-1. 在 LSPosed 管理器中直接打开模块；
-2. 在「其他设置」中开启「快速启动」（实验性功能），亮屏状态下按顺序快速按下 `音量+` → `音量-` → `电源键` 即可呼出；
-3. 如果不想隐藏图标，更推荐使用「随机包名」将本应用伪装成计算器、便签等普通工具。
+### 4. I hid PrivacySpace itself. How do I open it now?
+1. Open the module directly from LSPosed Manager;
+2. Enable **Quick Launch** (experimental) in **Other Settings**, then quickly press `Vol+` → `Vol-` → `Power` in sequence while the screen is on;
+3. Rather than hiding its icon, using **Random Package Name** to disguise PrivacySpace as an everyday tool like Calculator or Notes is recommended.
 
-### 5、一直提示未激活，或读取不到完整应用列表怎么办？
-- **提示未激活**：请确认已在 LSPosed 中启用本模块、勾选「系统框架（Android 系统）」作用域，并且**重启手机**（从旧版本升级后也必须重启一次）；
-- **列表不全**：国产系统请授予「读取应用列表」权限并关闭「空白通行证」类限制，或授予 Root 权限；
-- 如仍无法解决，可通过应用内「邮件反馈问题」打包设备信息与日志，或在交流群提供 Android 版本、手机型号、系统版本及 LSPosed 日志。
+### 5. Why does it keep saying the module is not active, or why is the app list incomplete?
+- **Module not active**: Make sure the module is enabled in LSPosed, **System Framework (Android System)** is checked in its scope, and you have **rebooted your phone** (a reboot is also required after upgrading from an older version);
+- **Incomplete app list**: On Chinese OEM ROMs, grant the **"Get installed apps"** permission and disable **Blank Pass / blank-info restrictions**, or grant Root permission;
+- If the issue persists, use **Send Feedback via Email** inside the app to bundle device info and logs, or share your Android version, phone model, ROM version, and LSPosed log in the community group.
 
-### 6、哪些功能需要 Root 权限？
-核心的**隐藏、致盲、关联、白名单、名称易容**均**无需 Root** 权限；仅**全局图标易容、随机包名、静默覆盖更新、清空系统目录数据（模块未生效时）及读取 LSPosed 日志**等进阶功能需要 Root。
+### 6. Which features require Root permission?
+All core features—**Hide Apps, Blind Apps, Linked Apps, Whitelist, and name disguise**—work **without Root**. Root is only required for advanced features such as **global icon disguise, Random Package Name, silent in-place updates, clearing system directory data (when the module is inactive), and reading LSPosed logs**.
 
-### 7、误隐藏系统应用导致无法开机怎么办？
-请勿随意隐藏核心系统应用。若已导致无法开机，可在开启 USB 调试的前提下连接电脑，在开机加载界面执行 `adb uninstall cn.geektang.privacyspace`（如已开启随机包名，请替换为当前随机包名）后重启，或借助救砖模块移除。
+### 7. What if hiding a system app causes a bootloop?
+Avoid hiding core system apps. If your device fails to boot, connect it to a computer (with USB debugging enabled) during boot and run `adb uninstall cn.geektang.privacyspace` (or replace it with your randomized package name), then reboot—or remove the module using an anti-bootloop module.

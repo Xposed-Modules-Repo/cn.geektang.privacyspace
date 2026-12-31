@@ -6,17 +6,18 @@
 [![Channel](https://img.shields.io/badge/Follow-Telegram-blue.svg?logo=telegram)](https://t.me/PrivacySpaceReleases)
 [![GitHub license](https://img.shields.io/github/license/Xposed-Modules-Repo/cn.geektang.privacyspace)](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/LICENSE)
 
-[源码](https://github.com/GeekTR/PrivacySpace) | [English](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/README.md)
+[源码](https://github.com/GeekTR/PrivacySpace) | [详细功能介绍与常见问题](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/INTRODUCTION_CN.md) | [English](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/README.md)
 
-这是一个 **Xposed / LSPosed** 模块，可以将 App 全局“藏”起来或进行名称与图标伪装，达到类似 MIUI“手机分身”的效果，支持 Android 8.0–16（含三星 Android 15+ One UI 与 MIUI/澎湃 OS 适配）。
+这是一个 **Xposed / LSPosed** 模块，可以将 App 全局“藏”起来或进行名称与图标伪装，达到类似 MIUI“手机分身”的效果，支持 Android 8.0-17（含三星 Android 15+ One UI 与 MIUI/澎湃 OS 适配）。
 
 ## 它可以做到哪些很酷的事？
 
-1. **隐藏 Xposed / Root 模块**：部分银行类或游戏类 App 除检测 Root 外还会检测 Xposed 模块，将其藏起来即可通过检测，同时保持模块与宿主正常工作；
+1. **隐藏 Xposed / Root 模块**：部分游戏或对运行环境检测较严的 App 除检测 Root 外还会检测 Xposed 模块，将其藏起来即可通过检测，同时保持模块与宿主正常工作；
 2. **阻止应用商店自动更新**：某个 App 的旧版本特别好用，不希望被应用商店检测到并自动更新；
 3. **拦截跨应用广告拉起与列表扫描**：防止流氓 App 扫描已安装应用列表，或看广告时检测并直接拉起其他 App；
 4. **应用易容伪装**：既想把敏感应用留在桌面方便打开，又不想被旁人一眼认出，可以改名换图标伪装成计算器、便签等普通工具；
-5. **保护隐私**：把不方便被别人或软件厂商看到的 App 妥善藏进独立空间。
+5. **隐藏「隐秘空间」自身**：可将本应用用随机包名重打包并伪装成计算器、便签等普通工具，甚至隐藏自身图标，亮屏下顺序按 `音量+` → `音量-` → `电源键` 隐蔽呼出，别人拿到手机也察觉不到；
+6. **保护隐私**：把不方便被别人或软件厂商看到的 App 妥善藏进独立空间。
 
 ## 核心功能
 
@@ -26,7 +27,7 @@
 | :--- | :--- | :--- |
 | **隐藏（Hide Apps）** | 别人看不到它 | 藏起私密应用或 Xposed 模块，防止被检测或被应用商店更新 |
 | **致盲（Blind Apps）** | 它看不到别人 | 限制应用读取已安装列表，阻止跨应用广告拉起 |
-| **关联（Linked Apps）** | 两者互相可见 | 精准放行微信/支付宝登录、支付、分享或模块与宿主应用 |
+| **关联（Linked Apps）** | 两者互相可见 | 精准放行应用间分享、跳转、协作工具或模块与宿主应用 |
 | **易容（Disguise）** | 改名换图标 | 将应用伪装为计算器、便签或自定义名称与图标 |
 | **白名单（Whitelist）** | 可见所有隐藏应用 | 放行开启随机包名的 Magisk 等受信任管理工具 |
 
@@ -36,10 +37,12 @@
 - **应用「易容」**：支持全局自定义任意应用的显示名称与图标，提供预设图标、克隆已安装应用图标、相册选图以及直角/轻圆角/标准/圆形圆角弧度调节（名称伪装无需 Root，全局图标伪装需 Root 发布图标资源包）。
 - **多页自由网格首页**：隐秘空间首页升级为多页自由网格 Launcher，支持自定义每行图标数量、按住拖动排序与跨页拖拽。
 - **随机包名（隐藏本应用）**：支持以随机包名、自定义应用名与预设伪装图标重打包本应用（需 Root），内置 LSPosed 模块与作用域自动迁移、无缝热切换及服务端签名持久化，后续可直接同签名原地更新，也支持一键下载官方原版恢复原包名。
-- **备份与恢复（`.dat`）**：完整备份与恢复隐藏、白名单、致盲、关联、易容规则（含易容图标）、桌面布局及随机包名签名数据，支持可选 **AES-256-GCM 密码加密**、**覆盖/合并**双模式，以及保留或清理换机/刷机后的未安装应用待生效规则。
+- **备份与恢复**：完整备份与恢复隐藏、白名单、致盲、关联、易容规则（含易容图标）、桌面布局及随机包名签名数据，支持可选 **AES-256-GCM 密码加密**、**覆盖/合并**双模式，以及保留或清理换机/刷机后的未安装应用待生效规则。
 - **应用内自动更新**：支持在应用内检查 GitHub Releases 新版本、断点续传与官方签名证书校验；随机包名版本可自动使用服务端保存的签名与伪装配置重打包并原地覆盖升级。
 - **使用指南、快速启动与诊断反馈**：内置交互式「使用指南」与功能页轻提示；支持亮屏下顺序按 `音量+` → `音量-` → `电源键` 快速启动（实验性）；支持一键清空 `/data/system/` 配置目录，以及本地崩溃日志捕获与可选 ZIP 邮件反馈。
 - **多语言支持**：完整支持简体中文、繁体中文与英文。
+
+> 想了解各项功能的详细用法与常见问题排查，请查看 **[详细功能介绍与常见问题](https://github.com/Xposed-Modules-Repo/cn.geektang.privacyspace/blob/main/INTRODUCTION_CN.md)**。
 
 ## 作用域
 
@@ -58,8 +61,7 @@
 ## 待办事项
 
 - [x] 应用列表页面新增搜索功能
-- [x] 适配 Android 8–10（现已支持 Android 8.0–16）
+- [x] 适配 Android 8–10（现已支持 Android 8.0-17）
 - [x] 移除核心功能对 Root 权限的依赖
 - [x] 配置备份与恢复（含加密、易容图标与签名数据）
 - [ ] 安装 Xposed 模块自动隐藏（用户可选）
-- [ ] 隐藏 Xposed 模块时由用户自行选择是否加入其推荐 App 为关联应用
